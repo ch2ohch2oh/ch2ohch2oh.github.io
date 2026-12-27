@@ -1,22 +1,30 @@
 {% extends "base.html" %}
 
-{% block title %}{{ title }}{% endblock %}
+{% block name %}<h1 class="name"><a href="index.html">{{ site.title }}</a></h1>{% endblock %}
 
 {% block content %}
-<section class="intro">
-    {{ content | safe }}
+{% for section in site.sections %}
+<section class="box">
+    <div class="bar">
+        <h2>{{ section.title | safe }}</h2>
+    </div>
+    <div class="list">
+        {{ section.content | safe }}
+    </div>
 </section>
-
-<section class="posts">
-    <h2>Recent Posts</h2>
-    <ul>
-        {% for post in posts %}
-        <li>
-            <span class="date">{{ post.date.strftime('%Y-%m-%d') if post.date.strftime is defined else post.date
-                }}</span>
-            <a href="{{ post.url }}">{{ post.title }}</a>
-        </li>
-        {% endfor %}
-    </ul>
+{% endfor %}
+{% if posts %}
+<section class="box">
+    <div class="bar">
+        <h2>blog</h2>
+    </div>
+    <div class="list">
+        <ul>
+            {% for post in posts %}
+            <li><span>{{ post.date or "" }}</span> <a href="{{ post.url }}">{{ post.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
 </section>
+{% endif %}
 {% endblock %}

@@ -4,20 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}My Homepage{% endblock %}</title>
+    <title>{% block title %}{{ site.title }}{% endblock %}</title>
     <link rel="stylesheet" href="static/style.css">
 </head>
 
 <body>
-
+    <aside class="about">
+        {% block name %}<p class="name"><a href="index.html">{{ site.title }}</a></p>{% endblock %}
+        {{ site.intro | safe }}
+    </aside>
 
     <main>
         {% block content %}{% endblock %}
     </main>
-
-    <footer>
-        <p>&copy; 2026</p>
-    </footer>
 </body>
 
 </html>

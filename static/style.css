@@ -1,46 +1,52 @@
+/* Noto Serif, SIL Open Font License 1.1 (https://openfontlicense.org).
+   One variable file, Latin characters only, covers both weights. */
+@font-face {
+    font-family: "Noto Serif";
+    src: url("fonts/noto-serif-latin.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+}
+
 :root {
+    color-scheme: light dark;
     --bg-color: #ffffff;
-    --text-color: #333333;
-    --link-color: #0066cc;
-    --secondary-color: #666666;
-    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    --panel-color: #eeeeee;
+    --line-color: #cccccc;
+    --text-color: #222222;
+    --secondary-color: #444444;
+    --name-color: #800080;
+    --link-color: #0000ee;
+    --visited-color: #551a8b;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg-color: #1a1a1a;
-        --text-color: #e0e0e0;
-        --link-color: #66b3ff;
-        --secondary-color: #a0a0a0;
+        --bg-color: #161616;
+        --panel-color: #262626;
+        --line-color: #444444;
+        --text-color: #dddddd;
+        --secondary-color: #bbbbbb;
+        --name-color: #dd9be0;
+        --link-color: #8ab4ff;
+        --visited-color: #c9a2f2;
     }
 }
 
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: var(--font-family);
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    margin: 0;
-    padding: 0;
-}
-
-header,
-main,
-footer {
-    max-width: 800px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 1rem 2rem;
-}
-
-header {
-    margin-bottom: 2rem;
-}
-
-nav a.logo {
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.2rem;
+    padding: 48px 24px;
+    background: var(--bg-color);
     color: var(--text-color);
+    font: 16px/1.6 "Noto Serif", Georgia, serif;
 }
 
 a {
@@ -48,56 +54,158 @@ a {
     text-decoration: none;
 }
 
+a:visited {
+    color: var(--visited-color);
+}
+
 a:hover {
     text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-h1,
-h2,
-h3 {
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
+a:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
 }
 
-ul {
+/* Side box: name, intro, links */
+.about {
+    padding: 14px;
+    background: var(--panel-color);
+    border: 1px solid var(--line-color);
+    color: var(--secondary-color);
+}
+
+.about p {
+    margin: 0 0 10px;
+}
+
+.about p:last-child {
+    margin-bottom: 0;
+}
+
+.about .name {
+    margin: 0 0 8px;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.about .name a {
+    color: var(--name-color);
+}
+
+/* Boxes with a title bar */
+main {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.box {
+    border: 1px solid var(--line-color);
+}
+
+.bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 14px;
+    background: var(--panel-color);
+    border-bottom: 1px solid var(--line-color);
+}
+
+.bar h1,
+.bar h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bar time {
+    color: var(--secondary-color);
+    white-space: nowrap;
+}
+
+/* Homepage lists: first item in the left column, the rest on the right */
+.list {
+    padding: 4px 14px;
+    color: var(--secondary-color);
+}
+
+.list p {
+    margin: 8px 0;
+}
+
+.list ul {
     list-style: none;
+    margin: 0;
     padding: 0;
 }
 
-li {
-    margin-bottom: 0.5rem;
+.list li {
+    display: flow-root;
+    padding: 3px 0 3px 226px;
 }
 
-.date {
-    color: var(--secondary-color);
-    font-size: 0.9rem;
-    margin-right: 1rem;
-    display: inline-block;
-    min-width: 100px;
+.list li + li {
+    border-top: 1px solid var(--line-color);
 }
 
-footer {
-    margin-top: 3rem;
-    text-align: center;
-    color: var(--secondary-color);
-    font-size: 0.9rem;
+.list li > :first-child {
+    float: left;
+    width: 210px;
+    margin-left: -226px;
 }
 
-/* Post content styles */
+/* Post content */
+.content {
+    padding: 14px;
+}
+
+.content > :first-child {
+    margin-top: 0;
+}
+
+.content > :last-child {
+    margin-bottom: 0;
+}
+
 .content img {
     max-width: 100%;
     height: auto;
 }
 
-.content pre {
-    background: #f4f4f4;
-    padding: 1rem;
-    overflow-x: auto;
-    border-radius: 4px;
+.content code {
+    font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-    .content pre {
-        background: #2d2d2d;
+.content pre {
+    padding: 14px 16px;
+    overflow-x: auto;
+    background: var(--panel-color);
+    border: 1px solid var(--line-color);
+}
+
+@media (max-width: 600px) {
+    body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 16px;
+    }
+
+    main {
+        gap: 14px;
+    }
+
+    .list li {
+        padding: 7px 0;
+    }
+
+    .list li > :first-child {
+        display: block;
+        float: none;
+        width: auto;
+        margin-left: 0;
     }
 }

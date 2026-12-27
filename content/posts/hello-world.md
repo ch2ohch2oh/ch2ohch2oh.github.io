@@ -1,5 +1,5 @@
 ---
-title: Hello World
+title: hello world
 date: 2024-05-21
 ---
 

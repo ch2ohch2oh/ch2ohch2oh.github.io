@@ -1,17 +1,15 @@
 ---
-title: Welcome
+title: dazhi wang
 ---
 
-This is my minimalist personal homepage.
+i build small tools that keep an eye on things
 
-## About Me
+[github](https://github.com/ch2ohch2oh)
 
-I love coding.
+## projects
 
-## Projects
-
-- [SysMonitor](https://ch2ohch2oh.github.io/sysmonitor/) is a lightweight menu-bar system resource monitor for macOS.
-- [Visa Bulletin Timeline](https://ch2ohch2oh.github.io/visa-bulletin-timeline/) tracks visa bulletin movement over time.
-- [LeetCode Pulse](https://ch2ohch2oh.github.io/leetcodepulse/) is a LeetCode activity tracker as software engineering job market indicator.
-- [WSB AI Newsletter](https://ch2ohch2oh.github.io/wsbreporter/catalog.html) is an AI-powered r/wallstreetbets daily digest.
-- [Treemap](https://ch2ohch2oh.github.io/treemap/) generates a treemap chart based on CSV data.
+- [sysmonitor](https://ch2ohch2oh.github.io/sysmonitor/) what your mac is doing, in the menu bar
+- [visa bulletin timeline](https://ch2ohch2oh.github.io/visa-bulletin-timeline/) how fast the line is moving
+- [leetcode pulse](https://ch2ohch2oh.github.io/leetcodepulse/) the tech job market, measured in leetcode
+- [wsb ai newsletter](https://ch2ohch2oh.github.io/wsbreporter/catalog.html) r/wallstreetbets, read by AI so you don’t have to
+- [treemap](https://ch2ohch2oh.github.io/treemap/) turns a CSV into a picture
