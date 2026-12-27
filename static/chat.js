@@ -1,4 +1,4 @@
-// Chat version of the site: slash commands and a small search over the lists.
+// Slash commands and a small search over the lists.
 // Navigation itself is plain #links, so the page still works without this file.
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];

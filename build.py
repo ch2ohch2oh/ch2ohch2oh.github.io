@@ -36,19 +36,33 @@ def parse_date(value, file_path):
         raise ValueError(f"{file_path}: date must be YYYY-MM-DD, got {value!r}")
 
 
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def sentence_case(text):
+    return text[:1].upper() + text[1:]
+
+
 def load_site():
-    """Load index.md: text before the first "##" is the intro, each "##" is a box."""
+    """Load index.md: text before the first "##" is the about chat, each "##" is its own chat."""
     page = frontmatter.load(os.path.join(CONTENT_DIR, "index.md"))
-    intro, *rest = re.split(r"<h2>(.*?)</h2>", render_markdown(page.content))
-    sections = [
-        {"title": title, "content": content}
-        for title, content in zip(rest[::2], rest[1::2])
-    ]
-    return {
-        "title": page.get("title", "Home"),
-        "intro": intro.strip(),
-        "sections": sections,
-    }
+    about, *rest = re.split(r"<h2>(.*?)</h2>", render_markdown(page.content))
+    sections = []
+    for heading, content in zip(rest[::2], rest[1::2]):
+        section_id = slugify(heading)
+        title = sentence_case(heading)
+        sections.append(
+            {
+                "id": section_id,
+                "title": title,
+                "question": page["questions"].get(section_id, f"Tell me about {title}"),
+                "opener": page["openers"].get(section_id),
+                "hint": page["hints"].get(section_id, heading),
+                "content": content,
+            }
+        )
+    return {**page.metadata, "about": about, "sections": sections}
 
 
 def load_posts():
@@ -58,7 +72,8 @@ def load_posts():
         slug = os.path.splitext(os.path.basename(file_path))[0]
         posts.append(
             {
-                "title": post.get("title", "Untitled"),
+                "id": f"post-{slugify(slug)}",
+                "title": sentence_case(post.get("title", "Untitled")),
                 "date": parse_date(post.get("date"), file_path),
                 "content": render_markdown(post.content),
                 "url": f"{slug}.html",
@@ -68,51 +83,6 @@ def load_posts():
     # Newest first, undated posts last
     posts.sort(key=lambda post: post["date"] or date.min, reverse=True)
     return posts
-
-
-def slugify(text):
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-def sentence_case(text):
-    return text[:1].upper() + text[1:]
-
-
-def fix_links(html):
-    """Point relative links and images one folder up, since the chat lives in chat/."""
-    return re.sub(r'\b(href|src)="(?![a-z][a-z0-9+.-]*:|/|#)', r'\1="../', html)
-
-
-def render_chat(site, posts):
-    """Render the chat version from the same content as the other pages."""
-    page = frontmatter.load(os.path.join(CONTENT_DIR, "chat.md"))
-    sections = []
-    for section in site["sections"]:
-        section_id = slugify(section["title"])
-        title = sentence_case(section["title"])
-        sections.append(
-            {
-                "id": section_id,
-                "title": title,
-                "question": page["questions"].get(section_id, f"Tell me about {title}"),
-                "opener": page["openers"].get(section_id),
-                "hint": page["hints"].get(section_id, section["title"]),
-                "content": fix_links(section["content"]),
-            }
-        )
-    chat_posts = [
-        {
-            **post,
-            "id": "post-" + slugify(post["url"].removesuffix(".html")),
-            "title": sentence_case(post["title"]),
-            "content": fix_links(post["content"]),
-        }
-        for post in posts
-    ]
-    chat = {**page.metadata, "about": fix_links(render_markdown(page.content))}
-    return env.get_template("chat.html").render(
-        site=site, chat=chat, sections=sections, posts=chat_posts
-    )
 
 
 def write_page(name, html):
@@ -134,13 +104,17 @@ def build():
         ignore=shutil.ignore_patterns(".DS_Store"),
     )
 
-    post_template = env.get_template("post.html")
-    for post in posts:
-        write_page(post["url"], post_template.render(site=site, post=post))
-
     index_template = env.get_template("index.html")
     write_page("index.html", index_template.render(site=site, posts=posts))
-    write_page("chat/index.html", render_chat(site, posts))
+
+    # Posts used to be separate pages, and the chat used to live at /chat/
+    redirect_template = env.get_template("redirect.html")
+    for post in posts:
+        write_page(
+            post["url"],
+            redirect_template.render(title=post["title"], target=f"./#{post['id']}"),
+        )
+    write_page("chat/index.html", redirect_template.render(title=site["title"], target="../"))
 
     print(f"Build complete! Generated {len(posts)} posts.")
 
