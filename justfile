@@ -11,9 +11,9 @@ build:
   uv run python build.py
 
 clean:
-  rm -f index.html hello-world.html
+  rm -rf dist
 
-serve:
-  python3 -m http.server 8000
+serve: build
+  python3 -m http.server 8000 -d dist
 
 rebuild: sync build

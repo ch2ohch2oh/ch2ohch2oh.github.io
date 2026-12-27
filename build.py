@@ -1,6 +1,7 @@
 import os
 import glob
 import re
+import shutil
 import markdown
 import frontmatter
 from jinja2 import Environment, FileSystemLoader
@@ -8,7 +9,8 @@ from datetime import date, datetime
 
 # Configuration
 CONTENT_DIR = "content"
-OUTPUT_DIR = "."
+STATIC_DIR = "static"
+OUTPUT_DIR = "dist"
 TEMPLATES_DIR = "templates"
 MARKDOWN_EXTENSIONS = ["fenced_code"]
 
@@ -76,6 +78,14 @@ def write_page(name, html):
 def build():
     site = load_site()
     posts = load_posts()
+
+    # Start clean so deleted posts don't linger
+    shutil.rmtree(OUTPUT_DIR, ignore_errors=True)
+    shutil.copytree(
+        STATIC_DIR,
+        os.path.join(OUTPUT_DIR, STATIC_DIR),
+        ignore=shutil.ignore_patterns(".DS_Store"),
+    )
 
     post_template = env.get_template("post.html")
     for post in posts:
