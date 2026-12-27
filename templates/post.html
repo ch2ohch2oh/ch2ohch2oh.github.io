@@ -1,18 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}{{ post.title }}{% endblock %}
+{% block title %}{{ post.title }} - {{ site.title }}{% endblock %}
 
 {% block content %}
-<article>
-    <header>
+<article class="box">
+    <div class="bar">
         <h1>{{ post.title }}</h1>
-        <time>{{ post.date.strftime('%Y-%m-%d') if post.date.strftime is defined else post.date }}</time>
-    </header>
+        {% if post.date %}<time>{{ post.date }}</time>{% endif %}
+    </div>
     <div class="content">
         {{ post.content | safe }}
     </div>
-    <footer>
-        <a href="index.html">&larr; Back to Home</a>
-    </footer>
 </article>
 {% endblock %}
