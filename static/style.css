@@ -154,6 +154,7 @@ main {
 
 .list li > :first-child {
     float: left;
+    text-transform: lowercase;
     width: 210px;
     margin-left: -226px;
 }

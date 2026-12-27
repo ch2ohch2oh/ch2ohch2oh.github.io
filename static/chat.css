@@ -1,0 +1,100 @@
+/* Chat version of the site, served at /chat/ */
+@font-face {
+    font-family: "Noto Serif";
+    src: url("fonts/noto-serif-latin.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+}
+
+:root{color-scheme:light dark;--bg:#faf9f5;--side:#f5f4ed;--hover:#e8e6dc;--bubble:#f0eee6;--line:#e3e0d5;--text:#1a1915;--dim:#6b6960;--clay:#c6613f;--field:#fff;--shadow:0 4px 20px #0000000a;--serif:"Noto Serif",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#262624;--side:#1f1e1d;--hover:#141413;--bubble:#141413;--line:#3e3d39;--text:#faf9f5;--dim:#b0aea5;--field:#30302e;--shadow:0 4px 20px #0003}}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #2c84db;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.sr{position:absolute;opacity:0;pointer-events:none}
+.icon{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
+.icon:hover{background:var(--hover);color:var(--text)}
+#nav:focus-visible~aside .brand .icon,#nav:focus-visible~.t{outline:2px solid #2c84db}
+aside{width:272px;flex:none;display:flex;flex-direction:column;padding:10px 8px;background:var(--side);border-right:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:0 0 0 8px;margin-bottom:14px}
+.brand a{font:500 20px/1 var(--serif);letter-spacing:-.01em}
+aside nav a{display:flex;align-items:center;gap:12px;height:34px;padding:0 8px;border-radius:8px}
+aside nav a:hover{background:var(--hover)}
+.new i{display:grid;place-items:center;width:24px;height:24px;margin-left:-2px;border-radius:50%;background:var(--clay);color:#fff}
+.new svg{width:16px;height:16px;stroke-width:2}
+aside p{margin:24px 8px 6px;font-size:12px;color:var(--dim)}
+.plain{margin-top:auto;padding:8px;font-size:13px;color:var(--dim)}
+.plain:hover{color:var(--text)}
+.user{display:flex;align-items:center;gap:10px;padding:12px 8px 4px;border-top:1px solid var(--line)}
+.user i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--text);color:var(--bg);font:500 13px/1 system-ui}
+.user span{line-height:1.3}
+.user small{display:block;font-size:12px;color:var(--dim)}
+body>.t{position:fixed;top:10px;left:10px;z-index:3;display:none}
+#nav:checked~aside{display:none}
+#nav:checked~.t{display:grid}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow:auto;padding:0 20px}
+.chat{display:none;max-width:720px;margin:0 auto;padding-bottom:32px}
+.chat:target{display:block}
+.chat h2{position:sticky;top:0;margin:0 0 20px;padding:15px 0;font-size:14px;font-weight:500;line-height:1.3;background:var(--bg)}
+#nav:checked~main .chat h2{padding-left:36px}
+.me{width:fit-content;max-width:80%;margin:0 0 20px auto;padding:10px 16px;background:var(--bubble);border-radius:12px;font-size:16px;overflow-wrap:anywhere}
+.reply{margin:0 0 6px;font:16px/1.65 var(--serif)}
+.reply p{margin:0 0 14px}
+.reply ul{margin:0 0 8px;padding-left:24px}
+.reply li{margin-bottom:7px}
+.reply a{text-decoration:underline;text-decoration-color:var(--dim);text-decoration-thickness:1px;text-underline-offset:3px}
+.reply a:hover{text-decoration-color:currentColor}
+.reply li>a:first-child{font-weight:600}
+.items li>a:first-child::after{content:":";display:inline-block}
+.reply time{color:var(--dim)}
+.reply pre{margin:0 0 8px;padding:14px 16px;background:var(--field);border:1px solid var(--line);border-radius:10px;overflow:auto;font:13.5px/1.6 ui-monospace,Menlo,monospace}
+.copy{margin:0 0 28px -7px}
+.copy svg{width:17px;height:17px}
+.up{color:var(--dim)}
+.up:hover{color:var(--text)}
+.home{text-align:center}
+.home h1{margin:0 0 30px;font:400 clamp(28px,4.4vw,40px)/1.2 var(--serif);letter-spacing:-.015em}
+.home h1 b{color:var(--clay);font-weight:400}
+body:has(.chat:target) :is(.home,.chips){display:none}
+body:not(:has(.chat:target)) main{justify-content:center;padding-bottom:12vh}
+body:not(:has(.chat:target)) .scroll{flex:none}
+body:not(:has(.chat:target)) .note{display:none}
+form,.chips,.note{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+.box{padding:16px 12px 12px 18px;background:var(--field);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.box:focus-within{border-color:var(--dim)}
+input[type=text]{width:100%;padding:0 0 18px;border:0;background:none;color:inherit;font:16px/1.5 inherit;font-family:inherit;outline:0}
+input::placeholder{color:var(--dim);opacity:1}
+.row{display:flex;align-items:center;justify-content:flex-end;gap:12px;color:var(--dim);font-size:13px}
+.send{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:var(--clay);color:#fff;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chips a{padding:6px 12px;border:1px solid var(--line);border-radius:9px;color:var(--dim)}
+.chips a:hover{background:var(--bubble);color:var(--text)}
+form{position:relative}
+form[hidden]{display:none}
+.menu{position:absolute;left:20px;right:20px;bottom:calc(100% + 8px);z-index:1;margin:0;padding:6px;list-style:none;background:var(--field);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.menu[hidden]{display:none}
+body:not(:has(.chat:target)) .menu{bottom:auto;top:calc(100% + 8px)}
+.menu li{display:flex;gap:14px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.menu li[aria-selected=true]{background:var(--bubble)}
+.menu b{min-width:84px;font-weight:500}
+.menu span{color:var(--dim)}
+.note{padding:8px 20px 10px;text-align:center;font-size:12px;color:var(--dim)}
+@media(max-width:700px){#nav~aside{display:none}
+#nav:checked~aside{display:flex;position:fixed;inset:0 auto 0 0;z-index:2;box-shadow:0 0 0 100vw #0006}
+body>.t{display:grid}
+#nav:checked~.t{display:none}
+.chat h2,#nav:checked~main .chat h2{padding-left:36px}
+.me{max-width:88%}
+form,.chips{padding:0 12px}
+.menu{left:12px;right:12px}}
+
+aside nav a[aria-current] {
+    background: var(--hover);
+}
+
+.copy.done {
+    color: var(--clay);
+}

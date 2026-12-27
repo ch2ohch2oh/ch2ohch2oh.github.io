@@ -70,8 +70,55 @@ def load_posts():
     return posts
 
 
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def sentence_case(text):
+    return text[:1].upper() + text[1:]
+
+
+def fix_links(html):
+    """Point relative links and images one folder up, since the chat lives in chat/."""
+    return re.sub(r'\b(href|src)="(?![a-z][a-z0-9+.-]*:|/|#)', r'\1="../', html)
+
+
+def render_chat(site, posts):
+    """Render the chat version from the same content as the other pages."""
+    page = frontmatter.load(os.path.join(CONTENT_DIR, "chat.md"))
+    sections = []
+    for section in site["sections"]:
+        section_id = slugify(section["title"])
+        title = sentence_case(section["title"])
+        sections.append(
+            {
+                "id": section_id,
+                "title": title,
+                "question": page["questions"].get(section_id, f"Tell me about {title}"),
+                "opener": page["openers"].get(section_id),
+                "hint": page["hints"].get(section_id, section["title"]),
+                "content": fix_links(section["content"]),
+            }
+        )
+    chat_posts = [
+        {
+            **post,
+            "id": "post-" + slugify(post["url"].removesuffix(".html")),
+            "title": sentence_case(post["title"]),
+            "content": fix_links(post["content"]),
+        }
+        for post in posts
+    ]
+    chat = {**page.metadata, "about": fix_links(render_markdown(page.content))}
+    return env.get_template("chat.html").render(
+        site=site, chat=chat, sections=sections, posts=chat_posts
+    )
+
+
 def write_page(name, html):
-    with open(os.path.join(OUTPUT_DIR, name), "w", encoding="utf-8") as f:
+    path = os.path.join(OUTPUT_DIR, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(html)
 
 
@@ -93,6 +140,7 @@ def build():
 
     index_template = env.get_template("index.html")
     write_page("index.html", index_template.render(site=site, posts=posts))
+    write_page("chat/index.html", render_chat(site, posts))
 
     print(f"Build complete! Generated {len(posts)} posts.")
 
