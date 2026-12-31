@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
   "jinja2",
   "markdown",
+  "pygments>=2.21.1",
   "python-frontmatter",
 ]
 

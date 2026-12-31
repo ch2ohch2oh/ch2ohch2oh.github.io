@@ -48,6 +48,13 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 .items li>a:first-child::after{content:":";display:inline-block}
 .reply time{color:var(--dim)}
 .reply pre{margin:0 0 8px;padding:14px 16px;background:var(--field);border:1px solid var(--line);border-radius:10px;overflow:auto;font:13.5px/1.6 ui-monospace,Menlo,monospace}
+.code{--kw:#a8481f;--str:#4a6b2f;--num:#7a4a9c;--fn:#2f5f8f}
+@media(prefers-color-scheme:dark){.code{--kw:#e8906c;--str:#a9c18a;--num:#c7a3e0;--fn:#8fb8de}}
+.code :is(.c,.c1,.cm,.ch){color:var(--dim)}
+.code :is(.k,.kc,.kd,.kn,.kr,.ow){color:var(--kw)}
+.code :is(.s,.s1,.s2,.sa,.sb,.sd,.se,.si){color:var(--str)}
+.code :is(.m,.mi,.mf,.mh){color:var(--num)}
+.code :is(.nf,.nb,.fm){color:var(--fn)}
 .copy{margin:0 0 28px -7px}
 .copy svg{width:17px;height:17px}
 .up{color:var(--dim)}

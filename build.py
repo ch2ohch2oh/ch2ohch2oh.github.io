@@ -12,14 +12,17 @@ CONTENT_DIR = "content"
 STATIC_DIR = "static"
 OUTPUT_DIR = "dist"
 TEMPLATES_DIR = "templates"
-MARKDOWN_EXTENSIONS = ["fenced_code"]
+MARKDOWN_EXTENSIONS = ["fenced_code", "codehilite"]
+MARKDOWN_EXTENSION_CONFIGS = {"codehilite": {"css_class": "code", "guess_lang": False}}
 
 # Setup Jinja2 environment
 env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
 
 
 def render_markdown(text):
-    return markdown.markdown(text, extensions=MARKDOWN_EXTENSIONS)
+    return markdown.markdown(
+        text, extensions=MARKDOWN_EXTENSIONS, extension_configs=MARKDOWN_EXTENSION_CONFIGS
+    )
 
 
 def parse_date(value, file_path):
